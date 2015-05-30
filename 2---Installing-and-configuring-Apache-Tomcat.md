@@ -1,10 +1,10 @@
-### 1 - Download & Install
+### 2.1 - Download & Install
 
 First, [download](https://tomcat.apache.org/download-80.cgi) Apache Tomcat 8 and install it in some directory you want.
 
 From now on, I'm gonna refer at your Tomcat installation directory as $CATALINA_HOME.
 
-### 2 - Creating Tomcat Key and Certificate
+### 2.2 - Creating Tomcat Key and Certificate
 
 Now, we're going to create our certificate and key for out tomcat SSL connector. **Notice** that the CA that signs Tomcat certificate and the CA that will sign the authentication clients certificates **can be different entities**. For simplification purposes, I've used the same for all certificates involved in this configuration.
 
@@ -23,7 +23,7 @@ Finally, we're gonna generate our CA signed certificate for tomcat
 
 
 
-### 3 - Generating Tomcat Keystore
+### 2.3 - Generating Tomcat Keystore
 
 For the ones that want to use JSSE implementation of SSL, Tomcat supports PKCS11, PKCS12 e JKS formats and I'm gonna show how to generate the last two formats.
 
@@ -36,14 +36,14 @@ Now, if you want to generate a JKS file from PKCS12 file, do as follows:
 **`$JAVA_HOME/bin/keytool -importkeystore -srckeystore tomcat.p12 -srcstoretype pkcs12 -srcalias tomcat -destkeystore tomcat.jks -deststoretype jks -deststorepass [STOREPASS] -destalias tomcat`**
 
 
-### 4 - Generating Tomcat Truststore
+### 2.4 - Generating Tomcat Truststore
 
 If you want that Tomcat also authenticates client X509 certificates (and at least I want that :-)), you're going to have to make it trust in our private CA. To achieve that, we can create a JKS truststore file and add CA certificate to it.
 
 **`keytool -importkeystore -srckeystore tomcat.p12 -srcstoretype pkcs12 -srcalias tomcat -destkeystore tomcat.jks -deststoretype jks -deststorepass [TRUSTPASS] -destalias tomcat`**
 
 
-### 5 - Configuring Tomcat SSL Connector
+### 2.5 - Configuring Tomcat SSL Connector
 
 Create a folder for your keystore and truststore and move your files to it:
 
