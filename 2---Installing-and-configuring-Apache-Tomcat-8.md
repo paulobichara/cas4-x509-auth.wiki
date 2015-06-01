@@ -10,14 +10,17 @@ Now, we're going to create our certificate and key for out tomcat SSL connector.
 
 Now, let's create out Tomcat key:
 
-**`openssl req -new -key tomcat.key -out tomcat.csr`**
-
+**`openssl genrsa -out tomcat.key 2048`**
 
 Again, if you want to protect it with a password, just do as follows:
 
-**`openssl req -new -key tomcat.key -out tomcat.csr -des3`**
+**`openssl genrsa -out tomcat.key 2048 -des3`**
 
-Finally, we're gonna generate our CA signed certificate for tomcat
+Then, let's generate our certificate signing request:
+
+**`openssl req -new -key tomcat.key -out tomcat.csr`**
+
+Finally, we're gonna generate Tomcat's certificate signed by our CA:
 
 **`openssl x509 -req -in tomcat.csr -CA ca.pem -CAkey ca.key -CAcreateserial -out tomcat.crt -days 500`**
 
