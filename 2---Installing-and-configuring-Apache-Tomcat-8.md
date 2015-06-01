@@ -43,7 +43,7 @@ Now, if you want to generate a JKS file from PKCS12 file, do as follows:
 
 If you want that Tomcat also authenticates client X509 certificates (and at least I want that :-)), you're going to have to make it trust in our private CA. To achieve that, we can create a JKS truststore file and add CA certificate to it.
 
-**`keytool -import -file ca.pem -alias rootCA -keystore cacerts.jks`**
+**`$JAVA_HOME/bin/keytool -import -file ca.pem -alias rootCA -keystore cacerts.jks`**
 
 
 ### 2.5 - Configuring Tomcat SSL Connector
