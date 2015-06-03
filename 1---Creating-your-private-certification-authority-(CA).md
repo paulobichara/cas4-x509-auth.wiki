@@ -17,7 +17,7 @@ Then we're going to create our self-signed root CA certificate:
 **`openssl req -x509 -new -nodes -key rootCA.key -days 1024 -out rootCA.pem`**
 
 
-
+NOTICE: The information provided in CA certificate creation will be used to filter trusted issuers in your x509 authentication handler. In this project I've configured my CA CN (common name) as "My Root CA" (without quotes). If you don't want to change the trusted issuers regex in deployerConfigContext.xml, setup you CA certificate with "My Root CA" common name.
 
 
 
