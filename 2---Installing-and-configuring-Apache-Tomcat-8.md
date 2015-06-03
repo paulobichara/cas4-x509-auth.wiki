@@ -24,7 +24,7 @@ Finally, we're gonna generate Tomcat's certificate signed by our CA:
 
 **`openssl x509 -req -in tomcat.csr -CA ca.pem -CAkey ca.key -CAcreateserial -out tomcat.crt -days 500`**
 
-
+**IMPORTANT** - In this step, you should provide your server (or your machine, if you're running it locally) FQDN as your certificate CN. e.g. If you want to access your tomcat instance through URL **https://hostname:8443/**, you should provide "**hostname**" (without quotes) as your tomcat certificate CN. By default, I've set tomcat certificate CN as localhost, but I'm gonna show how to configure it differently in the next steps.
 
 ### 2.3 - Generating Tomcat Keystore
 
