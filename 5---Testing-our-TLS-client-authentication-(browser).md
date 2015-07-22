@@ -1,4 +1,4 @@
-### 4.1 - Trusting our private CA
+### 5.1 - Trusting our private CA
 
 In section 1 of this tutorial, you saw that root CA's certificates are always self-signed. Trusted root CA's certificates must be added to all browsers trusted certificates bundle in order to trust in all certificates signed by it. In our case, we're gonna manually add our root CA certificate to Chrome's "truststore" (but you can easily reproduce this configuration in other browsers).
 
