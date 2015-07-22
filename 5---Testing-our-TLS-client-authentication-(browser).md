@@ -4,13 +4,14 @@ In section 1 of this tutorial, you saw that root CA's certificates are always se
 
 * Open a new Google Chrome tab and paste **chrome://settings/search#certificates**
 
-![Chrome settings filtering](https://lh3.googleusercontent.com/D64DLRbebp5l0W-KCFTEcVYkFIdpI9WC3MGRi3aBk_7W3iM9XmjL_uZeJNeRmfAo7reiCg=w1894-h825)
-
 * Click in **Manage Certificates** and go to tab **Authorities**
-
-![Manage Certificates - Authorities](https://lh4.googleusercontent.com/k9cIa1Rn1bs5HZcSakVXfGvuU5Qw9BUNKTa0WH-jT961ZbDlyEinRlmr-e1VrueRwCQsFg=w1894-h638)
 
 * Now, just click in **Import** and specify the path to rootCA.pem file.
 
+Now, we're gonna import the PKCS12 file containing out client's identity
 
-(to be continued..)
+* Select the tab **Your Certificates**
+
+* Click in Import and select the client.p12 file
+
+Finally, you just need to access CAS login page (https://[HOSTNAME]:8443/cas/login). Google Chrome will ask if you want to use your client certificate as your identification. Just confirm and you should be redirected to a page indicating that you're authenticated.
