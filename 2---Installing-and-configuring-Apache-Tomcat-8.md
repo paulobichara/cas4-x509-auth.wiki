@@ -32,7 +32,7 @@ For the ones that want to use JSSE implementation of SSL, Tomcat supports PKCS11
 
 If you want to generate a PKCS12 file from our key and certificate generated in the previous step, do as follows:
 
-**`openssl pkcs12 -export -in tomcat.crt -inkey tomcat.key -out tomcat.p12 -name tomcat -CAfile rootCA.pem -caname root -chain`**
+**`openssl pkcs12 -export -in tomcat.crt -inkey tomcat.key -out tomcat.p12 -name tomcat -CAfile rootCA.pem -caname rootCA -chain`**
 
 Now, if you want to generate a JKS file from PKCS12 file, do as follows:
 
