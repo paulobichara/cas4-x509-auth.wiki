@@ -26,4 +26,4 @@ Building cas4-x509-auth is as trivial as:
 
 To deploy cas4-x509-auth, you just need to copy cas.war from target folder to Tomcat's webapps folder:
 
-**`cp cas4-x509-auth/target/cas/war $CATALINA_HOME/webapps`**
+**`cp cas4-x509-auth/target/cas.war $CATALINA_HOME/webapps`**
