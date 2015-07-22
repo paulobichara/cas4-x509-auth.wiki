@@ -22,7 +22,7 @@ Then, let's generate our certificate signing request:
 
 Finally, we're gonna generate Tomcat's certificate signed by our CA:
 
-**`openssl x509 -req -in tomcat.csr -CA ca.pem -CAkey ca.key -CAcreateserial -out tomcat.crt -days 500`**
+**`openssl x509 -req -in tomcat.csr -CA rootCA.pem -CAkey rootCA.key -CAcreateserial -out tomcat.crt -days 500`**
 
 **IMPORTANT** - In this step, you should provide your server (or your machine, if you're running it locally) FQDN as your certificate CN. e.g. If you want to access your tomcat instance through URL **https://hostname:8443/**, you should provide "**hostname**" (without quotes) as your tomcat certificate CN. By default, I've set tomcat certificate CN as localhost, but I'm gonna show how to configure it differently in the next steps.
 
@@ -32,7 +32,7 @@ For the ones that want to use JSSE implementation of SSL, Tomcat supports PKCS11
 
 If you want to generate a PKCS12 file from our key and certificate generated in the previous step, do as follows:
 
-**`openssl pkcs12 -export -in tomcat.crt -inkey tomcat.key -out tomcat.p12 -name tomcat -CAfile ca.pem -caname root -chain`**
+**`openssl pkcs12 -export -in tomcat.crt -inkey tomcat.key -out tomcat.p12 -name tomcat -CAfile rootCA.pem -caname root -chain`**
 
 Now, if you want to generate a JKS file from PKCS12 file, do as follows:
 
@@ -43,7 +43,7 @@ Now, if you want to generate a JKS file from PKCS12 file, do as follows:
 
 If you want that Tomcat also authenticates client X509 certificates (and at least I want that :-)), you're going to have to make it trust in our private CA. To achieve that, we can create a JKS truststore file and add CA certificate to it.
 
-**`$JAVA_HOME/bin/keytool -import -file ca.pem -alias rootCA -keystore cacerts.jks`**
+**`$JAVA_HOME/bin/keytool -import -file rootCA.pem -alias rootCA -keystore cacerts.jks`**
 
 
 ### 2.5 - Configuring Tomcat SSL Connector
