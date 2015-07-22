@@ -16,7 +16,7 @@ After cloning cas4-x509-auth repo, you have to follow these simple steps to make
 
 * Open **/etc/cas/cas.properties** and change **server.name** and **host.name** properties to reflect your environment.
 
-* If you've used your root CA CN different from "My Root CA", you will have to edit deployerConfigContext.xml and change x509AuthenticationHandler property **p:trustedIssuerDnPattern=".+CN=My Root CA.+"** with one regex that works with you CA's common name (CN).
+* If you've used your root CA CN different from "My Root CA", you will have to edit deployerConfigContext.xml and change x509AuthenticationHandler property **p:trustedIssuerDnPattern=".+CN=My Root CA.+"** with one regex that works with your CA's common name (CN).
 
 ### 3.2 - Building and deploying
 
